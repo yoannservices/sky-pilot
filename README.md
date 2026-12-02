@@ -1,4 +1,6 @@
-# Sky Pilot (Horizon)
+# Piste 36
+
+*Ancien nom : Sky Pilot (Horizon).*
 
 Simulateur de vol 3D dans le navigateur : F-35B et PV-40 à aile basculante, relief, météo, vol libre.
 
@@ -32,13 +34,13 @@ Simulateur de vol 3D dans le navigateur : F-35B et PV-40 à aile basculante, rel
 
 ## Lancer en local
 
-Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossier :
+Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossier `web/` :
 
 ```bash
-python -m http.server 8000
+npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/loisirs/sky-pilot/).
+puis http://localhost:5180/loisirs/sky-pilot/
 
 ## Structure
 
@@ -57,7 +59,8 @@ Fait partie de [Mes Projets](https://yoannservices.github.io/) · [Portfolio](ht
 
 Résumé de ce que fait le code, tenu à jour à chaque modification : le lire suffit pour vérifier une information sans relire tout le jeu.
 
-- **Menu** : bloc titre commun (`hk-brief` « Sky Pilot », carte `hk-card`, fond `hk-scrim`) posé directement dans `index.html` (l'ancien titre « HORIZON » est retiré) ; pied Réglages + commandes via `data-foot`.
+- **Menu** : accueil `#home` (check-list de cockpit typée sur le décor 3D du jeu, assombri ; bouton « Jouer »). Écrans sombres `#prep` (avion, piste, départ, heure, `#goBtn` « Décoller »), `#pause` (`#resBtn`, `#pRestart`), `#set` (qualité, ombres, distance, détails, 30/60 images/s, son), `#cmd` (commandes lues dans `data-controls` du loader). Pages : `show()`, `go()`, `back()` ; `setMenu()` est le seul interrupteur du menu. Bouton `#pauseBtn` en haut à gauche pendant le vol. Réglages via `assets/quality.js`.
+- **DA** (passe 2, 2026-12-02) : une police (IBM Plex Mono), texte 14 px minimum, accent vert sur les seuls boutons. Accueil = décor 3D + check-list dactylographiée droite. Écrans de préparation, pause, carte : fond sombre, peu de cadres. HUD : collimateur vert, contour fin. Fichiers : `index.html`, `style.css`, `js/main.js`. Pas encore vu dans un navigateur.
 - **Code** : `js/main.js` (script classique).
 - **Avions** : `f35.glb` (andertan, longueur 15,5, yaw π) et `v22-osprey-tilt.glb` (PV-40, longueur 33) cadrés par `fitGLB(..., keepAxes)` ; train et tuyère découpés dans le modèle et animés.
 - **Caméras (C)** : 0 poursuite ; 1 cockpit (F-35 (0 ; 0,92 ; −3,55), PV-40 (−0,62 ; −0,25 ; −10,6)) ; 2 vue de côté (8 ; 2,6 ; 15) × échelle ; PV-40 seulement : 3 cabine (0,15 ; 0,1 ; −7,5) et 4 soute.
