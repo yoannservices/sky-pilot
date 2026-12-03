@@ -4,7 +4,7 @@
 
 Simulateur de vol 3D dans le navigateur : F-35B et PV-40 à aile basculante, relief, météo, vol libre.
 
-**▶ Démo en ligne : [https://yoannservices.github.io/sky-pilot/](https://yoannservices.github.io/sky-pilot/)**
+**▶ Démo en ligne : [https://yoannservices.github.io/piste-36/](https://yoannservices.github.io/piste-36/)**
 
 ## Fonctionnalités
 
@@ -40,7 +40,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-puis http://localhost:5180/loisirs/sky-pilot/
+puis http://localhost:5180/loisirs/piste-36/
 
 ## Structure
 
